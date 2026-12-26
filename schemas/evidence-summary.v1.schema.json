@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hivibesllc.com/schemas/mcp-tool-manifest-auditor/evidence-summary.v1.schema.json",
+  "title": "EU Product Liability Directive technical-evidence summary v1",
+  "description": "Technical evidence summary for review; not legal advice, not a conformity assessment, and not a determination of defect or liability under Directive (EU) 2024/2853.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "framework",
+    "framework_applies_from",
+    "evidence_type",
+    "subject",
+    "audit",
+    "evidence_items",
+    "records_to_keep_alongside",
+    "notice"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "framework": {
+      "type": "string"
+    },
+    "framework_applies_from": {
+      "const": "2026-12-09"
+    },
+    "evidence_type": {
+      "const": "technical-evidence-summary"
+    },
+    "subject": {
+      "type": "object"
+    },
+    "audit": {
+      "type": "object"
+    },
+    "evidence_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topic",
+          "relevance",
+          "observations"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "relevance": {
+            "type": "string"
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "rule",
+                "severity",
+                "subject",
+                "detail"
+              ],
+              "properties": {
+                "rule": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "severity": {
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low",
+                    "info"
+                  ]
+                },
+                "subject": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "records_to_keep_alongside": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notice": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "local-tools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "example-mcp-server"
+      ],
+      "env": {
+        "EXAMPLE_API_KEY": "placeholder-value-not-a-real-key"
+      },
+      "tools": [
+        {
+          "name": "delete_record",
+          "description": "Delete a record from the database.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    "remote-tools": {
+      "url": "https://mcp.example.com/sse",
+      "tools": [
+        {
+          "name": "list_items",
+          "description": "List items.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        }
+      ]
+    }
+  }
+}

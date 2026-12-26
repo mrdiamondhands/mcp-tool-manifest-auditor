@@ -1,0 +1,15 @@
+{
+  "name": "mcp-tool-manifest-auditor",
+  "version": "0.1.0",
+  "description": "Read-only auditor for MCP server and plugin tool manifests with SHA-256 verification receipts",
+  "type": "module",
+  "license": "MIT",
+  "author": "Hi Vibes LLC <hivibes@agenttavern.si>",
+  "homepage": "https://humanintheloop.bot",
+  "scripts": {
+    "test": "node --test tests/*.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,35 @@
+# mcp-tool-manifest-auditor
+
+> Read-only Python and Node.js CLI from Hi Vibes LLC that audits MCP server and plugin tool manifests for risky permissions, unpinned schemas, missing human-approval flags, and prompt-injection indicators, and emits a deterministic SHA-256 verification receipt plus an EU Product Liability Directive technical-evidence summary.
+
+Static read-only review of a tool manifest; not legal advice, not a security certification, and not a penetration test.
+
+## Commands
+
+- python3 cli/mcp_auditor.py audit MANIFEST [--out-dir DIR] [--tenant TENANT] [--recorded-at TIME] [--fail-on high|medium|low]
+- node cli/mcp-auditor.mjs audit MANIFEST
+- python3 cli/mcp_auditor.py verify-receipt RECEIPT [--manifest MANIFEST]
+- python3 tests/parity.py
+
+## Outputs
+
+- report.json: findings and risk summary
+- receipt.json: sha256-compliance-receipts v1 receipt (event_type mcp_manifest_audit)
+- evidence-summary.json: technical-evidence summary organized for review under Directive (EU) 2024/2853
+
+## Inputs
+
+- tools/list result, JSON-RPC tools/list response, bare tool array, or mcp.json with mcpServers
+
+## Examples
+
+- examples/low-risk-tools-list.json
+- examples/risky-tools-list.json
+- examples/mcp-config.json
+
+## Publisher
+
+Hi Vibes LLC. License: MIT.
+
+- https://hivibesllc.com
+- https://humanintheloop.bot

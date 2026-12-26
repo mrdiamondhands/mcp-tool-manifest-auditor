@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hivibesllc.com/schemas/mcp-tool-manifest-auditor/audit-report.v1.schema.json",
+  "title": "MCP tool manifest audit report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "auditor",
+    "auditor_version",
+    "manifest_kind",
+    "manifest_sha256",
+    "tools",
+    "findings",
+    "risk_summary",
+    "scope_notice"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "auditor": {
+      "const": "mcp-tool-manifest-auditor"
+    },
+    "auditor_version": {
+      "type": "string"
+    },
+    "manifest_kind": {
+      "enum": [
+        "tool-list",
+        "tools-list",
+        "jsonrpc-tools-list",
+        "mcp-config"
+      ]
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule",
+          "severity",
+          "subject",
+          "detail"
+        ],
+        "properties": {
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "risk_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tools_audited",
+        "finding_count",
+        "by_severity",
+        "by_rule",
+        "risk_score",
+        "risk_level"
+      ],
+      "properties": {
+        "tools_audited": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "finding_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_severity": {
+          "type": "object"
+        },
+        "by_rule": {
+          "type": "object"
+        },
+        "risk_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "risk_level": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "none-flagged"
+          ]
+        }
+      }
+    },
+    "scope_notice": {
+      "const": "Static read-only review of a tool manifest; not legal advice, not a security certification, and not a penetration test."
+    }
+  }
+}
