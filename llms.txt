@@ -2,7 +2,7 @@
 
 > Read-only Python and Node.js CLI from Hi Vibes LLC that audits MCP server and plugin tool manifests for risky permissions, unpinned schemas, missing human-approval flags, and prompt-injection indicators, and emits a deterministic SHA-256 verification receipt plus an EU Product Liability Directive technical-evidence summary.
 
-Static read-only review of a tool manifest; not legal advice, not a security certification, and not a penetration test.
+Static read-only review of a tool manifest; not legal advice and not a penetration test.
 
 ## Commands
 
@@ -27,9 +27,16 @@ Static read-only review of a tool manifest; not legal advice, not a security cer
 - examples/risky-tools-list.json
 - examples/mcp-config.json
 
+## Links
+
+- Repository: https://github.com/mrdiamondhands/mcp-tool-manifest-auditor
+- README: https://github.com/mrdiamondhands/mcp-tool-manifest-auditor/blob/main/README.md
+- $495 AI agent audit: https://buy.stripe.com/bJeeVcdgh4YLcVW5LJ3kt3s
+- Company hub: https://hivibesllc.com
+- X: https://x.com/HiVibesLLC
+
 ## Publisher
 
 Hi Vibes LLC. License: MIT.
 
 - https://hivibesllc.com
-- https://humanintheloop.bot

@@ -7,7 +7,8 @@
   "author": "Hi Vibes LLC <hivibes@agenttavern.si>",
   "homepage": "https://humanintheloop.bot",
   "scripts": {
-    "test": "node --test tests/*.mjs"
+    "test": "node --test tests/*.mjs",
+    "lint": "node --check cli/mcp-auditor.mjs && node --check tests/mcp-auditor.test.mjs"
   },
   "engines": {
     "node": ">=18"

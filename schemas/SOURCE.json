@@ -1,0 +1,13 @@
+{
+  "note": "Vendored copy of the shared Hi Vibes receipt format. CI fails if the copy drifts from the recorded SHA-256 or from the canonical file on the source repository default branch.",
+  "files": [
+    {
+      "path": "schemas/receipt.schema.json",
+      "source_repo": "mrdiamondhands/sha256-compliance-receipts",
+      "source_path": "schemas/receipt.schema.json",
+      "source_commit": "63e5e5fcedac252f2e55ba4938a4d2ca0431f513",
+      "canonical_url": "https://raw.githubusercontent.com/mrdiamondhands/sha256-compliance-receipts/main/schemas/receipt.schema.json",
+      "sha256": "8e251f49c7675818b6cb15d0496f7fc8138b3e8e20010ea4d0720acc095ad5c9"
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 """Tests for the Python MCP tool manifest auditor."""
 import json
-import shutil
 import subprocess
 import sys
 import tempfile

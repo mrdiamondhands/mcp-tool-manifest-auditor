@@ -1,0 +1,17 @@
+name: Schema drift
+description: Fail if a vendored receipt schema or PQC sidecar spec differs from the canonical source.
+inputs:
+  root:
+    description: Repository root that holds schemas/SOURCE.json
+    required: false
+    default: "."
+  source:
+    description: Path to SOURCE.json, relative to root
+    required: false
+    default: schemas/SOURCE.json
+runs:
+  using: composite
+  steps:
+    - name: Check vendored schema and spec drift
+      shell: bash
+      run: python3 "${GITHUB_WORKSPACE}/scripts/check_schema_drift.py" --root "${{ inputs.root }}" --source "${{ inputs.source }}"
